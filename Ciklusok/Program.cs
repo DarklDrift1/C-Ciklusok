@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -19,9 +20,9 @@ namespace Ciklusok
             Feladat6();
             Feladat7();
             Feladat8();
-            */
             Feladat9();
-
+            */
+            Feladat10();
 
         }
         static void Feladat1()
@@ -263,6 +264,101 @@ namespace Ciklusok
                 Console.Write($" {i}");
             }
         }
+
+        static void Feladat10()
+        {
+            Console.WriteLine("10. feladat");
+
+            string inputPlayer, Computer;
+            int randomnum;
+            string loop;
+
+            int wins = 0;
+            int Loses = 0;
+            int ties = 0;
+
+
+            Random myRandomObject = new Random();
+
+            
+            for (int i = 0; i < 5; i++)
+            {
+                randomnum = myRandomObject.Next(1, 4);
+                Console.Write("To play: enter R for Rock, S for Scissors, P for Paper. ");
+                inputPlayer = Console.ReadLine();
+                inputPlayer = inputPlayer.ToUpper();
+
+                switch (randomnum)
+                {
+
+                    case 1:
+                        Computer = "Rock";
+                        Console.WriteLine("The computer played Rock");
+                        if (inputPlayer == "R")
+                        {
+                            Console.WriteLine("Tie!!\n\n");
+                            ties++;
+                        }
+                        else if (inputPlayer == "P")
+                        {
+                            Console.WriteLine("You win!!\n\n");
+                            wins++;
+                        }
+                        else if (inputPlayer == "S")
+                        {
+                            Console.WriteLine("Computer wins!!\n\n");
+                            Loses++;
+                        }
+                        break;
+                    case 2:
+                        Computer = "Paper";
+                        Console.WriteLine("The computer played Paper");
+                        if (inputPlayer == "P")
+                        {
+                            Console.WriteLine("Tie!!\n\n");
+                            ties++;
+                        }
+                        else if (inputPlayer == "R")
+                        {
+                            Console.WriteLine("Computer wins!!\n\n");
+                            Loses++;
+                        }
+                        else if (inputPlayer == "S")
+                        {
+                            Console.WriteLine("You win!!\n\n");
+                            wins++;
+                        }
+                        break;
+                    case 3:
+                        Computer = "Scissors";
+                        Console.WriteLine("The computer played Scissors");
+                        if (inputPlayer == "S")
+                        {
+                            Console.WriteLine("Tie!!\n\n");
+                            ties++;
+                        }
+                        else if (inputPlayer == "R")
+
+                        {
+                            Console.WriteLine("You win!!\n\n");
+                            wins++;
+                        }
+                        else if (inputPlayer == "P")
+                        {
+                            Console.WriteLine("Computer wins!!\n\n");
+                            Loses++;
+                        }
+                        break;
+                    default:
+                        Console.WriteLine("Please enter a correct entry");
+                        break;
+                }
+
+                Console.WriteLine("Scores:\tWins:\t{0},\tLoses:\t{1},\tties:\t{2}", wins, Loses, ties);
+            }
+        }
+            
+            
         public static bool IsPrime(int num)
         {
             if (num <= 1) return false;
