@@ -263,7 +263,6 @@ namespace Ciklusok
                 Console.Write($" {i}");
             }
         }
-
         public static bool IsPrime(int num)
         {
             if (num <= 1) return false;
