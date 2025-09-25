@@ -150,7 +150,18 @@ namespace Ciklusok
         }
         static void Feladat6()
         {
+            Console.WriteLine("6. feladat.");
 
+            int num;
+            num = int.Parse(Console.ReadLine());
+
+            for (int i = 0; i < 11; i++)
+            {
+                if ((num * i) % 3 == 0)
+                {
+                    Console.WriteLine($"{num * i}");
+                }
+            }
         }
     }
 }
