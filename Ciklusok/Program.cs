@@ -10,6 +10,7 @@ namespace Ciklusok
     {
         static void Main(string[] args)
         {
+            /*
             Feladat1();
             Feladat2();
             Feladat3();
@@ -18,6 +19,9 @@ namespace Ciklusok
             Feladat6();
             Feladat7();
             Feladat8();
+            */
+            Feladat9();
+
 
         }
         static void Feladat1()
@@ -235,6 +239,38 @@ namespace Ciklusok
             string reversed = new string(charArray);
 
             Console.WriteLine($"A szó visszafele: {reversed}");
+        }
+        static void Feladat9()
+        {
+            Console.WriteLine("9. feladat");
+            int num = int.Parse(Console.ReadLine());
+            List<int> list = new List<int>();
+
+            if (num <= 2)
+            {
+                Console.WriteLine("A megadott szám nem lehet 2 vagy annál kisebb érték!");
+            }
+            for (int i = 0; i < num; i++)
+            {
+                if (IsPrime(i))
+                {
+                    list.Add(i);
+                }
+            }
+            Console.Write($"1 és {num} közötti PRÍM számok:");
+            foreach (int i in list)
+            {
+                Console.Write($" {i}");
+            }
+        }
+
+        public static bool IsPrime(int num)
+        {
+            if (num <= 1) return false;
+            if (num == 2) return true;
+            for (int i = 2; i * i <= num; i++)
+                if (num % i == 0) return false;
+            return true;
         }
     }
 }
