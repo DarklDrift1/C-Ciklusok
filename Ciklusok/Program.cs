@@ -16,6 +16,7 @@ namespace Ciklusok
             Feladat4();
             Feladat5();
             Feladat6();
+            Feladat7();
 
         }
         static void Feladat1()
@@ -155,11 +156,48 @@ namespace Ciklusok
             int num;
             num = int.Parse(Console.ReadLine());
 
-            for (int i = 0; i < 11; i++)
+            for (int i = 0; i < 10; i++)
             {
-                if ((num * i) % 3 == 0)
+                if ((num * (i+1)) % 3 == 0)
                 {
                     Console.WriteLine($"{num * i}");
+                }
+            }
+        }
+        static void Feladat7()
+        {
+            Console.WriteLine("7. feladat");
+            int num;
+
+            for (int i = 0;i < 10;i++)
+            {
+                num = int.Parse(Console.ReadLine());
+
+                if (num > 0)
+                {
+                    Console.WriteLine("Pozitív");
+                }
+                else
+                {
+                    Console.WriteLine(("Negatív"));
+                }
+
+                if (num % 2 == 0)
+                {
+                    Console.WriteLine("Páros");
+                }
+                else
+                {
+                    Console.WriteLine("Páratlan");
+                }
+
+                if (num % 3 == 0)
+                {
+                    Console.WriteLine("Osztható 3-al");
+                }
+                else
+                {
+                    Console.WriteLine("Nem osztható 3-al");
                 }
             }
         }
