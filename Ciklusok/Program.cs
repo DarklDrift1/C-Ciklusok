@@ -10,6 +10,7 @@ namespace Ciklusok
     {
         static void Main(string[] args)
         {
+            /*
             Feladat1();
             Feladat2();
             Feladat3();
@@ -17,6 +18,8 @@ namespace Ciklusok
             Feladat5();
             Feladat6();
             Feladat7();
+            */
+            Feladat8();
 
         }
         static void Feladat1()
@@ -200,6 +203,40 @@ namespace Ciklusok
                     Console.WriteLine("Nem osztható 3-al");
                 }
             }
+        }
+        static void Feladat8()
+        {
+            Console.WriteLine("8. Feladat");
+            string pass;
+            string passconf;
+
+            while (true)
+            {
+                Console.Write("Kérem adjon meg egy jelszót: ");
+                pass = Console.ReadLine();
+
+                Console.Write("Kérem adja meg mégegyszer a jelszót: ");
+                passconf = Console.ReadLine();
+
+                if (passconf == pass)
+                {
+                    Console.WriteLine("Helyes jelszó!");
+                    break;
+                }
+                else
+                {
+                    pass = null;
+                    passconf = null;
+                }
+            }
+
+            Console.Write("Kérem adjon meg egy tetszőleges szavat: ");
+            string text = Console.ReadLine();
+            char[] charArray = text.ToCharArray();
+            Array.Reverse(charArray);
+            string reversed = new string(charArray);
+
+            Console.WriteLine($"A szó visszafele: {reversed}");
         }
     }
 }
