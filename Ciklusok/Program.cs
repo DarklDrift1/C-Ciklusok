@@ -10,8 +10,9 @@ namespace Ciklusok
     {
         static void Main(string[] args)
         {
-            Feladat1();
-            Feladat2();
+            //Feladat1();
+            //Feladat2();
+            Feladat3();
 
         }
         static void Feladat1()
@@ -53,6 +54,37 @@ namespace Ciklusok
                 }
             }
             Console.WriteLine($"A legtöbbet megadott szám a {highestNum}");
+        }
+        static void Feladat3()
+        {
+            int num;
+            List<int> listEvens = new List<int>();
+            List<int> listOdds = new List<int>();
+
+            for (int i = 0; i < 10; i++)
+            {
+                num = int.Parse(Console.ReadLine());
+                if (num % 2 == 0)
+                {
+                    listEvens.Add(num);
+                }
+                else
+                {
+                    listOdds.Add(num);
+                }
+            }
+            Console.WriteLine($"Összesen van {listEvens.Count()} db páros szám és {listOdds.Count()} db páratlan szám.");
+            Console.Write("A páros számok:");
+            foreach (int number in listEvens)
+            {
+                Console.Write($" {number}");
+            }
+            Console.WriteLine();
+            Console.Write("A páratlan számok:");
+            foreach(int number in listOdds)
+            {
+                Console.Write($" {number}");
+            }
         }
     }
 }
