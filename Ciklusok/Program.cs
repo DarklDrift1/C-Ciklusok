@@ -10,14 +10,17 @@ namespace Ciklusok
     {
         static void Main(string[] args)
         {
-            //Feladat1();
-            //Feladat2();
-            //Feladat3();
+            Feladat1();
+            Feladat2();
+            Feladat3();
             Feladat4();
+            Feladat5();
+            Feladat6();
 
         }
         static void Feladat1()
         {
+            Console.WriteLine("1. feladat");
             int num;
             List<int> list = new List<int>();
 
@@ -32,6 +35,7 @@ namespace Ciklusok
         }
         static void Feladat2()
         {
+            Console.WriteLine("2. feladat");
             int num;
             List<int> list = new List<int>();
             int highestNum = 0;
@@ -58,6 +62,7 @@ namespace Ciklusok
         }
         static void Feladat3()
         {
+            Console.WriteLine("3. feladat.");
             int num;
             List<int> listEvens = new List<int>();
             List<int> listOdds = new List<int>();
@@ -89,13 +94,14 @@ namespace Ciklusok
         }
         static void Feladat4()
         {
+            Console.WriteLine("4. feladat");
             string text;
             int num = 0;
 
             while (true)
             {
                 text = Console.ReadLine();
-                if (text == "Vége")
+                if (text == "vége")
                 {
                     break;
                 }
@@ -105,6 +111,46 @@ namespace Ciklusok
                 }
             }
             Console.WriteLine($"5 karakternél hosszabb szavakból: {num} db van.");
+        }
+        static void Feladat5()
+        {
+            Console.WriteLine("5. feladat.");
+            int num;
+            double avg = 0;
+            List<int> list = new List<int>();
+
+            while (true)
+            {
+                num = int.Parse(Console.ReadLine());
+
+                if (num == -1)
+                {
+                    break;
+                }
+                else if (0 > num || num > 5)
+                { Console.WriteLine("A jegy nem lehet nullánál kisebb se öt-nél nagyobb!!!"); }
+                else
+                {
+                    list.Add(num);
+                }
+            }
+            foreach (int number in list)
+            {
+                avg += number;
+            }
+            avg /= list.Count();
+
+            Console.WriteLine($"Az átlag: {avg}");
+
+            foreach (var number in list.GroupBy(x => x))
+            {
+                Console.WriteLine($"{number.Key}: {number.Count()} db van.");
+            }
+
+        }
+        static void Feladat6()
+        {
+
         }
     }
 }
