@@ -10,7 +10,6 @@ namespace Ciklusok
     {
         static void Main(string[] args)
         {
-            /*
             Feladat1();
             Feladat2();
             Feladat3();
@@ -18,7 +17,6 @@ namespace Ciklusok
             Feladat5();
             Feladat6();
             Feladat7();
-            */
             Feladat8();
 
         }
