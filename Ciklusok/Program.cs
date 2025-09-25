@@ -12,7 +12,8 @@ namespace Ciklusok
         {
             //Feladat1();
             //Feladat2();
-            Feladat3();
+            //Feladat3();
+            Feladat4();
 
         }
         static void Feladat1()
@@ -85,6 +86,25 @@ namespace Ciklusok
             {
                 Console.Write($" {number}");
             }
+        }
+        static void Feladat4()
+        {
+            string text;
+            int num = 0;
+
+            while (true)
+            {
+                text = Console.ReadLine();
+                if (text == "Vége")
+                {
+                    break;
+                }
+                else if (text.Length > 5)
+                {
+                    num++;
+                }
+            }
+            Console.WriteLine($"5 karakternél hosszabb szavakból: {num} db van.");
         }
     }
 }
